@@ -1,5 +1,3 @@
-
-
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,16 +37,25 @@ public class TestObject{
         d.setSitzplaetze(68);
         a = new Restaurant("Zum Hirsch", 110, false);
         a.setName("Gartenstube");
+        
+        assertEquals("Gartenstube", a.getName());
+        assertEquals(110, a.getSitzplaetze());
+        assertEquals(false, a.getVegetarisch());
 
-        System.out.println(a);
-        a.printRestaurant();
-        System.out.println(b);
-        b.printRestaurant();
-        System.out.println(c);
-        c.printRestaurant();
-        System.out.println(d);
-        d.printRestaurant();
-        System.out.println(e);
-        e.printRestaurant();
+        assertEquals("Am See", b.getName());
+        assertEquals(28, b.getSitzplaetze());
+        assertEquals(true, b.getVegetarisch());
+
+        assertEquals("Donaukueche", c.getName());
+        assertEquals(96, c.getSitzplaetze());
+        assertEquals(true, c.getVegetarisch());
+
+        assertEquals("Zum Adler", d.getName());
+        assertEquals(68, d.getSitzplaetze());
+        assertEquals(false, d.getVegetarisch());
+
+        assertEquals("Donaukueche", e.getName());
+        assertEquals(96, e.getSitzplaetze());
+        assertEquals(true, e.getVegetarisch());
     }
 }
