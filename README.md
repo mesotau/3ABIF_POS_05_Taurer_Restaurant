@@ -162,3 +162,49 @@ Wenn vegetarisch == false, muss sitzplaetze zwischen 10 und 1000 liegen.
 Im Fehlerfall muss eine entsprechende Fehlermeldung ausgegeben und der nächstgültige Wert zugewiesen werden.  
   
 Erstellen Sie einen JUnit-Test, der alle Testfälle überprüft.  
+  
+Association:
+Erstellen Sie zu Ihrer bestehenden Klasse Restaurant die Klasse Restaurantfuehrer gemäß dem UML-Diagramm. Erstellen Sie anschließend die JUnit-Testklasse RestaurantfuehrerTest.  
+```
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓      ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃           Restaurantfuehrer            ┃ 0..3 ┃               Restaurant               ┃
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫━━━━━━┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┃ - name: String                         ┃      ┃ - name: String = "UNKN"                ┃
+┃ - restaurant0: Restaurant              ┃      ┃ - sitzplaetze: int = 1                 ┃
+┃ - restaurant1: Restaurant              ┃      ┃ - vegetarisch: boolean = false         ┃
+┃ - restaurant2: Restaurant              ┃      ┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
+┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫      ┃ + Restaurant(neuName: String,          ┃
+┃ + Restaurantfuehrer()                  ┃      ┃     neuSitzplaetze: int,               ┃
+┃ + Restaurantfuehrer(name: String)      ┃      ┃     neuVegetarisch: boolean)           ┃
+┃ + getName(): String                    ┃      ┃ + get-/set-Methoden                    ┃
+┃ + setName(name: String): void          ┃      ┃ + printRestaurant(): void              ┃
+┃ + hinzufugen(neu: Restaurant): void    ┃      ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+┃ + printRestaurantfuehrer(): void       ┃
+┃ + anzRestaurant(): int                 ┃
+┃ + anzVegetarisch(): int                ┃
+┃ + minSitzplaetze(): int                ┃
+┃ + maxSitzplaetze(): int                ┃
+┃ + maxSitzplaetzeOhneVegetarisch(): int ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+```
+Klasse Restaurantfuehrer  
+  
+    Speichern Sie die Restaurant-Objekte in den drei Attributen restaurant0, restaurant1 und restaurant2. Zu Beginn sind alle drei Plätze leer (null).  
+    Der parameterlose Konstruktor setzt den Namen auf "SuperRestaurantfuehrer". Der zweite Konstruktor übernimmt den übergebenen Namen. Implementieren Sie auch getName() und setName().  
+    hinzufugen(neu) speichert das übergebene Objekt am ersten freien Platz. Sind alle drei Plätze belegt, geben Sie eine Fehlermeldung aus und behalten Sie die bereits gespeicherten Objekte.  
+    printRestaurantfuehrer() gibt zuerst den Namen aus. Rufen Sie anschließend für jedes gespeicherte Objekt printRestaurant() auf.  
+    anzRestaurant() liefert die Anzahl der gespeicherten Objekte.  
+    anzVegetarisch() zählt die gespeicherten Objekte mit vegetarisch == true.  
+    minSitzplaetze() liefert den kleinsten Wert von sitzplaetze unter allen gespeicherten Objekten. Ist kein Objekt gespeichert, liefert die Methode 999999.  
+    maxSitzplaetze() liefert den größten Wert von sitzplaetze unter allen gespeicherten Objekten. Ist kein Objekt gespeichert, liefert die Methode -9999.  
+    maxSitzplaetzeOhneVegetarisch() liefert den größten Wert von sitzplaetze unter den gespeicherten Objekten mit vegetarisch == false. Gibt es kein passendes Objekt, liefert die Methode -9999.  
+  
+JUnit-Testklasse RestaurantfuehrerTest  
+  
+Erzeugen Sie die Testobjekte mit dem Konstruktor, der alle drei Eigenschaften übernimmt (name, sitzplaetze, vegetarisch). Verwenden Sie für sitzplaetze Werte aus dem gültigen Bereich von 1 bis 1000. Prüfen Sie die Rückgabewerte mit assertEquals().  
+  
+    anzRestaurant() – Prüfen Sie die Anzahl beim leeren Bestand und nach jedem Hinzufügen bis zum dritten Objekt. Versuchen Sie anschließend, ein viertes Objekt hinzuzufügen, und prüfen Sie, dass die Anzahl 3 bleibt.  
+    anzVegetarisch() – Prüfen Sie den leeren Bestand sowie Belegungen mit 0, 1, 2 und 3 Objekten, für die vegetarisch == true gilt.  
+    minSitzplaetze() und maxSitzplaetze() – Prüfen Sie für beide Methoden den leeren Bestand. Wählen Sie die Reihenfolge der Objekte so, dass der gesuchte Wert in jeweils einem Test am ersten, zweiten oder dritten Platz steht.  
+    maxSitzplaetzeOhneVegetarisch() – Prüfen Sie den leeren Bestand, eine Belegung mit ausschließlich vegetarisch == true und eine gemischte Belegung. Wählen Sie im gemischten Fall die Werte so, dass das Objekt mit dem größten Wert von sitzplaetze
+    insgesamt die Eigenschaft vegetarisch == true hat.  
