@@ -8,6 +8,38 @@ import org.junit.jupiter.api.Test;
 
 public class TestRestaurant{
     
+    @Test
+    public void testGetStadt() {
+        Restaurant r;
+        r = new Restaurant("Wien Steirereck");
+
+        assertEquals("Wien", r.getStadt());
+    }
+
+    @Test
+    public void testGetRestaurantname() {
+        Restaurant r;
+        r = new Restaurant("Graz Landhauskeller");
+
+        assertEquals("Landhauskeller", r.getRestaurant());
+    }
+
+    @Test
+    public void testGetStadtOhneLeerzeichen() {
+        Restaurant r;
+        r = new Restaurant("WienSteirereck");
+
+        assertEquals("UNKN",r.getStadt());
+    }
+
+    @Test
+    public void testGetRestaurantnameOhneLeerzeichen() {
+        Restaurant r;
+        r = new Restaurant("GrazLandhauskeller");
+
+        assertEquals("UNKN",r.getRestaurant());
+    }
+    
     // "Roma", -80, true
     @Test
     public void test_setSitzplaetze_unter(){

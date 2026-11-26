@@ -77,6 +77,33 @@ public class Restaurant{
         return name;
     }
     
+    public String getStadt() {
+
+        int pos;
+        pos = name.indexOf(' ');
+    
+        if (pos == -1) {
+            System.out.println("Fehler: Kein Leerzeichen im Namen!");
+            return "UNKN";
+        }
+    
+        return name.substring(0, pos);
+    }
+
+    public String getRestaurant() {
+    
+        int pos;
+        pos = name.indexOf(' ') + 1;
+    
+        if (pos == 0) {
+            System.out.println("Fehler: Kein Leerzeichen im Namen!");
+            return "UNKN";
+        }
+    
+        return name.substring(pos);
+    }
+
+    
     public int getSitzplaetze(){
     
         return sitzplaetze;
