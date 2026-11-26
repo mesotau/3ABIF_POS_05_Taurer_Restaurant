@@ -135,7 +135,30 @@ Gehen Sie die Methode testen() am Papier Zeile für Zeile durch. Tragen Sie für
   
 Variable name, sitzplaetze, vegetarisch  
 a  
-b  		
-c  		
-d  		
+b          
+c          
+d          
 e  
+
+ifFehler:  
+```
+┌────────────────────────────────────────┐
+│              Restaurant                │
+├────────────────────────────────────────┤
+│─ name: String = "UNKN"                 │
+│─ sitzplaetze: int = 1                  │
+│─ vegetarisch: boolean = false          │
+├────────────────────────────────────────┤
+│+ Restaurant(neuName, neuSitzplaetze,   │
+│  neuVegetarisch)                       │
+│+ get/set Methoden                      │
+└────────────────────────────────────────┘
+```
+Die Eigenschaft sitzplaetze muss folgende Bedingungen erfüllen:  
+  
+Wenn vegetarisch == true, muss sitzplaetze zwischen 1 und 200 liegen.  
+Wenn vegetarisch == false, muss sitzplaetze zwischen 10 und 1000 liegen.  
+  
+Im Fehlerfall muss eine entsprechende Fehlermeldung ausgegeben und der nächstgültige Wert zugewiesen werden.  
+  
+Erstellen Sie einen JUnit-Test, der alle Testfälle überprüft.  
